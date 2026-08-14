@@ -1,0 +1,50 @@
+# ── Dependencies ────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ── Build output ────────────────────────────────────────────
+dist/
+**/dist/
+dev-dist/
+build/
+out/
+.next/
+coverage/
+*.tsbuildinfo
+
+# ── Environment / secrets ───────────────────────────────────
+# Ignore all env files EXCEPT the committed template (.env.example)
+.env
+.env.*
+!.env.example
+# Explicit: the desktop-tracker's local env must never be published
+desktop-tracker/.env
+
+# ── Local data / db exports ─────────────────────────────────
+# Runtime JSON "database" written by the legacy dashboard server
+server/data/
+*.local
+*.sqlite
+*.sqlite3
+*.db
+nexus.json
+*.dump
+
+# ── Electron / packaged app output (if ever added) ──────────
+release/
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Editor / OS cruft ───────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# legacy standalone tracker (contains local username + .env) — not part of the finance PWA
+desktop-tracker/

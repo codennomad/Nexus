@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────
+   NEXUS FINANCE — Design tokens (Tailwind 4 @theme)
+   Dark, minimal, Linear/Arc/Apple-inspired.
+   ───────────────────────────────────────────── */
+@theme {
+  /* Fonts */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layered near-black surfaces */
+  --color-void: #08090c;
+  --color-s1: #0c0e12;
+  --color-s2: #12141a;
+  --color-s3: #171a21;
+  --color-s4: #1e222b;
+
+  /* Text */
+  --color-text: #e8eaed;
+  --color-muted: #8a8f9a;
+  --color-faint: #4a4f5a;
+
+  /* Primary accent — Linear-style indigo/violet */
+  --color-accent: #8b7dff;
+  --color-accent-deep: #6366f1;
+  --color-accent-dim: rgba(139, 125, 255, 0.14);
+  --color-accent-glow: rgba(139, 125, 255, 0.35);
+
+  /* Semantic money colors */
+  --color-income: #34d399;
+  --color-income-dim: rgba(52, 211, 153, 0.14);
+  --color-expense: #fb7185;
+  --color-expense-dim: rgba(251, 113, 133, 0.14);
+  --color-warn: #fbbf24;
+  --color-danger: #ef4444;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-hi: rgba(255, 255, 255, 0.13);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+}
+
+/* ── Base ─────────────────────────────────────── */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-accent-dim);
+  }
+  /* Ambient radial glow behind the app */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 40rem at 80% -10%, rgba(139, 125, 255, 0.08), transparent 60%),
+      radial-gradient(50rem 40rem at 0% 110%, rgba(52, 211, 153, 0.05), transparent 60%);
+    pointer-events: none;
+  }
+}
+
+/* ── Components ───────────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--color-border);
+  }
+
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+      0 12px 40px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(120deg, #fff 10%, var(--color-accent) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .card-hover {
+    transition:
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.35s,
+      background 0.35s;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-hi);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 28px -4px var(--color-accent-glow);
+  }
+
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-s4) transparent;
+  }
+  .scroll-area::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: var(--color-s4);
+    border-radius: 9999px;
+  }
+
+  /* Safe-area helpers for installed PWA */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pb-nav {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem);
+  }
+}
+
+/* ── Animations ───────────────────────────────── */
+@layer utilities {
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes pulseGlow {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger > * {
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger > *:nth-child(1) {
+    animation-delay: 0.03s;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 0.09s;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 0.15s;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 0.18s;
+  }
+  .stagger > *:nth-child(7) {
+    animation-delay: 0.21s;
+  }
+  .stagger > *:nth-child(8) {
+    animation-delay: 0.24s;
+  }
+}

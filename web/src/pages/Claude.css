@@ -1,0 +1,89 @@
+.claude-page { display: flex; flex-direction: column; gap: 20px; max-width: 900px; }
+
+.claude__header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+
+/* ── Form ──────────────────────────────────────────────── */
+.claude__form { padding: 24px; }
+.claude__form-inner { display: flex; flex-direction: column; gap: 14px; }
+.claude__form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.claude__form-field {}
+
+/* ── Extension banner ──────────────────────────────────── */
+.info-banner--claude {
+  padding: 14px 18px;
+  background: rgba(56,189,248,0.06);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: var(--radius);
+  font-size: 13px; color: var(--text-2); line-height: 1.6;
+}
+.info-banner--claude code {
+  font-family: var(--mono); font-size: 0.85em;
+  color: var(--sky); background: rgba(56,189,248,0.1);
+  padding: 1px 5px; border-radius: 4px;
+}
+
+/* ── Stats row ─────────────────────────────────────────── */
+.claude__stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.claude__stat { padding: 18px 16px; }
+
+/* ── Charts grid ───────────────────────────────────────── */
+.claude__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+.claude__charts > *:first-child { grid-column: span 2; }
+
+/* ── Pricing card ──────────────────────────────────────── */
+.claude__pricing { padding: 22px 24px; }
+.claude__pricing-grid { display: flex; flex-direction: column; gap: 10px; }
+.claude__pricing-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* ── History ───────────────────────────────────────────── */
+.claude__history {}
+.claude__session-list { display: flex; flex-direction: column; gap: 10px; }
+
+.session-card { padding: 16px 20px; }
+.session-card__top {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+}
+
+.session-card__stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.session-stat-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px 14px;
+  border-right: 1px solid var(--border);
+}
+.session-stat-item:first-child { padding-left: 0; }
+.session-stat-item:last-child  { border-right: none; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .claude__stats { grid-template-columns: repeat(3, 1fr); }
+  .claude__charts { grid-template-columns: 1fr; }
+  .claude__charts > *:first-child { grid-column: span 1; }
+}
+@media (max-width: 768px) {
+  .claude__stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .claude__form-row { grid-template-columns: 1fr; }
+  .session-card__stats { grid-template-columns: 1fr 1fr; }
+  .session-stat-item:nth-child(2) { border-right: none; }
+  .session-stat-item:nth-child(3) { padding-left: 0; border-right: 1px solid var(--border); }
+}

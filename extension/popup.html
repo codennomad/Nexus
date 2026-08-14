@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    body {
+      width: 300px;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #030712;
+      color: #e2e8f0;
+      padding: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1 } 50% { opacity: 0.4 }
+    }
+    .logo-text { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #38bdf8 }
+    label { display: block; font-size: 11px; color: #64748b; margin-bottom: 6px; letter-spacing: 0.05em; text-transform: uppercase }
+    input {
+      width: 100%;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #38bdf8 }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 9px;
+      background: #38bdf8;
+      color: #030712;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85 }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      text-align: center;
+      color: #34d399;
+      min-height: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin: 16px 0;
+    }
+    .info { font-size: 11px; color: #475569; line-height: 1.6 }
+    a { color: #38bdf8; text-decoration: none }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <span class="logo-text">NEXUS TRACKER</span>
+  </div>
+
+  <label>NEXUS Dashboard URL</label>
+  <input type="text" id="nexusUrl" placeholder="https://nexus.codennomad.com" />
+  <button id="save">Save</button>
+  <div class="status" id="status"></div>
+
+  <hr class="divider" />
+  <p class="info">
+    Active on <strong>claude.ai</strong>. Every response is auto-logged to your
+    <a href="#" id="openDash">dashboard</a>.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

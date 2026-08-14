@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="12" fill="#030712"/>
+  <circle cx="24" cy="24" r="14" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.3"/>
+  <circle cx="24" cy="24" r="4" fill="#38bdf8"/>
+  <circle cx="24" cy="24" r="4" fill="#38bdf8" opacity="0.4">
+    <animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="24" y="44" text-anchor="middle" font-family="monospace" font-size="7" fill="#38bdf8" opacity="0.8">NEXUS</text>
+</svg>

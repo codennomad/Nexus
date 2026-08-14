@@ -1,0 +1,93 @@
+.overview {
+  display: flex; flex-direction: column; gap: 20px;
+  max-width: 1200px;
+}
+
+.overview__header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Period tabs ───────────────────────────────────────── */
+.overview__period-tabs {
+  display: flex; gap: 4px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.period-tab {
+  padding: 6px 16px;
+  border-radius: 4px; border: none;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+}
+.period-tab:hover { color: var(--text-2); }
+.period-tab--active { background: rgba(56,189,248,0.12); color: var(--sky); }
+
+/* ── Bento grid (top row) ──────────────────────────────── */
+.overview__bento {
+  display: grid;
+  grid-template-columns: 340px 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* Period gauge card */
+.bento-period { padding: 24px; }
+.bento-period__inner { display: flex; align-items: center; gap: 24px; }
+.bento-period__info { flex: 1; min-width: 0; }
+
+/* Stat cards */
+.bento-stat {
+  padding: 22px 22px 18px;
+  display: flex; flex-direction: column; min-height: 220px;
+}
+.bento-stat__label { }
+
+/* ── Chart card ────────────────────────────────────────── */
+.overview__chart-card { padding: 22px 24px; }
+
+/* ── Row 3 ─────────────────────────────────────────────── */
+.overview__row3 {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+.overview__row3-chart {}
+.overview__row3-model {}
+
+/* ── Sessions card ─────────────────────────────────────── */
+.overview__sessions-card { padding: 22px 24px; }
+.overview__session-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.session-stat {
+  padding: 16px 20px;
+  border-right: 1px solid var(--border);
+}
+.session-stat:last-child { border-right: none; }
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .overview__bento { grid-template-columns: 1fr 1fr; }
+  .bento-period { grid-column: span 2; }
+  .overview__row3 { grid-template-columns: 1fr; }
+  .overview__session-stats { grid-template-columns: repeat(2, 1fr); }
+  .session-stat:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 768px) {
+  .overview__bento { grid-template-columns: 1fr; gap: 12px; }
+  .bento-period { grid-column: span 1; }
+  .bento-period__inner { flex-direction: column; text-align: center; }
+  .overview__session-stats { grid-template-columns: 1fr 1fr; }
+  .session-stat { padding: 12px 14px; }
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "NEXUS — Claude Tracker",
+  "version": "1.0.0",
+  "description": "Auto-tracks Claude usage and syncs to your NEXUS dashboard",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["interceptor.js"],
+      "matches": ["https://claude.ai/*"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  }
+}
